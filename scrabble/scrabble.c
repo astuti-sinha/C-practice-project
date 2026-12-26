@@ -1,6 +1,7 @@
+#include <ctype.h>
 #include <stdio.h>
 #include <string.h>
-
+int score (char *p,int l);
 int main(void)
 {
     FILE *w = fopen("winterwords.txt", "r");
@@ -10,17 +11,8 @@ int main(void)
         return 1;
     }
 
-    char point_scheme[26], s1[50], s2[50], c[50];
+    char s1[50], s2[50], c[50];
     int sum1 = 0, sum2 = 0, p1 = 0, p2 = 0;
-
-    for (int i = 0; i < 26; i++)
-    {
-        point_scheme[i] = 'A' + i;
-    }
-
-    int point[26] = {1, 3, 3, 2, 1, 4, 2, 4, 1, 8, 5, 1, 3,
-                     1, 1, 3, 10, 1, 1, 1, 1, 4, 4, 8, 4, 10};
-
     printf("Winter edition scrabble. Both player have to enter winter theme words\n");
     printf("player 1:");
     fgets(s1, sizeof(s1), stdin);
@@ -61,33 +53,15 @@ int main(void)
 
     if (p1 == 1 && p2 == 1)
     {
-        for (int i = 0; i < l1; i++)
-        {
-            for (int j = 0; j < 26; j++)
-            {
-                if (s1[i] == point_scheme[j])
-                {
-                    sum1 += point[j];
-                }
-            }
-        }
-        for (int i = 0; i < l2; i++)
-        {
-            for (int j = 0; j < 26; j++)
-            {
-                if (s2[i] == point_scheme[j])
-                {
-                    sum2 += point[j];
-                }
-            }
-        }
+      sum1= score(s1,l1);
+    sum2= score(s2,l2);
 
         if (sum1 > sum2)
-            printf("player 1 wins\n");
+            printf("player 1 wins\nplayer 1 score :%d\nplayer 2 score:%d\n",sum1,sum2);
         else if (sum1 < sum2)
-            printf("player 2 wins\n");
+            printf("player 2 wins\nplayer 1 score :%d\nplayer 2 score:%d\n",sum1,sum2);
         else
-            printf("Tie!\n");
+            printf("Tie!\nplayer 1 score :%d\nplayer 2 score:%d\n",sum1,sum2);
     }
     else if (p1 == 0 && p2 == 0)
     {
@@ -104,4 +78,26 @@ int main(void)
 
     return 0;
 }
+int score (char *p,int l)
+{  char point_scheme[26];
+     for (int i = 0; i < 26; i++)
+    {
+        point_scheme[i] = 'A' + i;
+    }
 
+    int point[26] = {1, 3, 3, 2, 1, 4, 2, 4, 1, 8, 5, 1, 3,
+                     1, 1, 3, 10, 1, 1, 1, 1, 4, 4, 8, 4, 10};
+int sum =0;
+        for (int i = 0; i < l; i++)
+        {
+            for (int j = 0; j < 26; j++)
+            {
+                if (*(p+i) == point_scheme[j])
+                {
+                    sum += point[j];
+                }
+            }
+
+}
+return sum;
+}
