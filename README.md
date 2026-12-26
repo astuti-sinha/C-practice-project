@@ -1,2 +1,2 @@
-# C-mini-project
+# C-practice-project
 Hi! I'm Astuti, a first-year Mathematics &amp; Computing student at JIIT. I'm exploring programming through hands-on projects. Maze Runner-A console-based maze game developed in C. and Winter Scrabble-A two-player, winter-themed word-scoring game with dictionary-based word validation. are my attempt to apply my C fundamentals, improve my problem-solving skills, and learn by building something interactive.
